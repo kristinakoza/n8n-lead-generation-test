@@ -1,4 +1,4 @@
-# Basic Workflow Lead Generation Using n8n
+# CRM Integration
 ## - An HTML form to capture leads 
 ## - An n8n workflow that processes form submissions 
 ## - Google Sheets integration for data storage 
