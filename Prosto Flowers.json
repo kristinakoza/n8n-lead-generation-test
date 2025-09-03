@@ -1,0 +1,197 @@
+{
+  "name": "Prosto Flowers",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "/lead-capture",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "48774912-cd57-4581-aea3-c91760837529",
+      "name": "Webhook",
+      "webhookId": "dc5bd27f-9be2-4e20-93e6-44971af36a88"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "131DMB6Ki75_rExv6mMhRgdenDlDww9-pAQaqJfhd5j8",
+          "mode": "list",
+          "cachedResultName": "prosto fliowers",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/131DMB6Ki75_rExv6mMhRgdenDlDww9-pAQaqJfhd5j8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Лист1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/131DMB6Ki75_rExv6mMhRgdenDlDww9-pAQaqJfhd5j8/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Timestamp": "={{ $now.format('YYYY-MM-DD HH:mm:ss') }}",
+            "Name": "=\"name\" {{ $json.body.name }}",
+            "Email": "={{ $json.body.email }}",
+            "Phone": "={{ $json.body.phone }}",
+            "Interest": "={{ $json.body.interest }}",
+            "Message": "={{ $json.body.message }}"
+          },
+          "matchingColumns": [
+            "Timestamp"
+          ],
+          "schema": [
+            {
+              "id": "Timestamp",
+              "displayName": "Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Interest",
+              "displayName": "Interest",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Message",
+              "displayName": "Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        220,
+        0
+      ],
+      "id": "b5e6713d-4f00-4bfc-b183-d53ae5271283",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "XCJxne20LervderB",
+          "name": "Google Sheets account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "k27100160@gmail.com",
+        "subject": "Treat yourself with Good Bouquets!",
+        "message": "=<p>Dear {{ $json.Name }},</p>  <p>Thank you for your interest in Blooming Flowers Shop! We've received your inquiry about <strong>{{ $json.Interest }}</strong> and our team will contact you within 24 hours.</p>  <p>Here's a summary of your inquiry:</p> <ul>   <li><strong>Name:</strong> {{ $json.Name }}</li>   <li><strong>Email:</strong> </li>  {{ $json.Email }} <li><strong>Phone:</strong> </li>  {{ $json.Phone }} <li><strong>Interest:</strong> </li> {{ $json.Interest }}  <li><strong>Message:</strong> </li>{{ $json.Message }} </ul>  <p>We look forward to helping you with your floral needs!</p>  <p>Best regards,<br> The Blooming Flowers Shop Team</p>  <hr> <p style=\"color: #666; font-size: 12px;\">   Blooming Flowers Shop<br>   123 Flower Street, Garden City<br>   Phone: (555) 123-4567<br>   Email: contact@bloomingflowers.example </p>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        440,
+        0
+      ],
+      "id": "922b3641-b018-4563-8da8-e32e925e6a8b",
+      "name": "Send a message",
+      "webhookId": "c88ac5ba-eb49-4d1b-9488-8c6ee25e7e9d",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "D7PeRE4lf2KLFZSR",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "aece9904-6b59-49b9-a642-63b08612963a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "600849d8bfc4ef236a39f7f91a1ab10f53a50d3385d2a33e55f2677d51e8ed27"
+  },
+  "id": "HQj8NYEMqahXwo90",
+  "tags": []
+}
